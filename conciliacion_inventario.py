@@ -31,6 +31,12 @@ merged['observation'] = merged['difference'].apply(lambda x: 'Review' if x != 0 
 # Mostrar el resultado combinado
 merged.head()
 
+if 'stock_physical' in merged.columns and 'stock_system' in merged.columns:
+    merged['difference'] = merged['stock_physical'] - merged['stock_system']
+else:
+    print("⚠️ Error: faltan columnas esperadas en el DataFrame.")
+    print("Columnas disponibles:", merged.columns)
+
 # ------------------------------------------------------
 # Exportar resultados a Excel
 # ------------------------------------------------------
@@ -50,13 +56,20 @@ print("Excel generado: resultados_conciliacion.xlsx")
 # ------------------------------------------------------
 # Visualización (gráfico de barras)
 # ------------------------------------------------------
-plt.figure(figsize=(10,6))
-plt.bar(merged['product'], merged['difference'], color='steelblue')
-plt.xticks(rotation=45, ha='right')
-plt.ylabel('Diferencia (Fisica - Sistema) (Unidades)')
-plt.title('Diferencias por producto')
+# Gráfico general
+plt.figure(figsize=(10,5))
+plt.bar(merged['product'], merged['difference'])
+plt.title("Diferencias de inventario (general)")
+plt.xticks(rotation=90)
 plt.tight_layout()
-plt.savefig('diferencias_inventario.png', dpi=150)
 plt.show()
 
-print("Gráfico generado: chart_differences.png")
+# Gráfico de pequeñas diferencias
+pequenas = merged[(abs(merged['difference']) < 50) & (merged['difference'] != 0)]
+if not pequenas.empty:
+    plt.figure(figsize=(10,5))
+    plt.bar(pequenas['product'], pequenas['difference'], color='orange')
+    plt.title("Diferencias menores a 50 unidades")
+    plt.xticks(rotation=90)
+    plt.tight_layout()
+    plt.show()

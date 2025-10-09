@@ -10,8 +10,8 @@ import openpyxl
 # ------------------------------------------------------
 # Cargar los datasets (los CSV que creamos)
 # ------------------------------------------------------
-system = pd.read_csv('proyectos\Inventarios_diferencia_git\inventario_sistema.csv')
-physical = pd.read_csv('proyectos\Inventarios_diferencia_git\inventario_fisico.csv')
+system = pd.read_csv('inventarios-diferencia-main\inventarios-diferencia\inventario_sistema.csv')
+physical = pd.read_csv('inventarios-diferencia-main\inventarios-diferencia\inventario_fisico.csv')
 
 # Ver las primeras filas para revisar que los datos estén bien
 system.head()
